@@ -46,6 +46,7 @@ export class StatelessStack extends cdk.Stack {
         videoRenderQueue: this.sqsConstruct.videoRenderQueue,
         cloudFrontDomainName: props.cloudFrontDomainName,
         customDomainName: props.customDomainName,
+        queueTriggersEnabled: props.queueTriggersEnabled,
       },
     );
   }

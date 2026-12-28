@@ -24,6 +24,7 @@ export interface StatelessStackProps extends BaseStackProps {
   mediaBucket: s3.IBucket;
   cloudFrontDomainName?: string;
   customDomainName?: string;
+  queueTriggersEnabled?: boolean;
 }
 
 export interface GlobalStackProps extends BaseStackProps {

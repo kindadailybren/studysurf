@@ -23,6 +23,7 @@ export interface LambdaConstructProps extends BaseConstructProps {
   videoRenderQueue: sqs.IQueue;
   cloudFrontDomainName?: string;
   customDomainName?: string;
+  queueTriggersEnabled?: boolean;
 }
 
 export class LambdaConstruct extends Construct {
@@ -145,6 +146,7 @@ export class LambdaConstruct extends Construct {
       new lambdaEventSources.SqsEventSource(props.ingestionQueue, {
         batchSize: 1,
         maxConcurrency: 5,
+        enabled: props.queueTriggersEnabled,
       }),
     );
 
@@ -216,6 +218,7 @@ export class LambdaConstruct extends Construct {
       new lambdaEventSources.SqsEventSource(props.videoRenderQueue, {
         batchSize: 1,
         maxConcurrency: 2,
+        enabled: props.queueTriggersEnabled,
       }),
     );
 
